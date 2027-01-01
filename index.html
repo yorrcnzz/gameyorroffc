@@ -11,23 +11,28 @@ canvas{display:block;width:100vw;height:100vh}
 #ui{position:fixed;top:10px;left:14px;right:14px;display:none;justify-content:space-between;color:#fff;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.6);font-size:15px;pointer-events:none;z-index:5}
 #fuelBox{width:140px;height:14px;background:rgba(0,0,0,.45);border:2px solid #fff;border-radius:99px;overflow:hidden;margin-top:4px}
 #fuel{height:100%;width:100%;background:linear-gradient(90deg,#ff2e2e,#ffb020,#37e05a)}
-.btn{position:fixed;bottom:20px;width:96px;height:96px;border-radius:50%;border:4px solid rgba(255,255,255,.65);color:#fff;font-weight:900;font-size:16px;user-select:none;touch-action:none;display:none;z-index:5}
-#rem{left:22px;background:rgba(224,49,49,.82)}
-#gas{right:22px;background:rgba(47,191,74,.82)}
+.btn{position:fixed;bottom:20px;width:92px;height:92px;border-radius:50%;border:4px solid rgba(255,255,255,.65);color:#fff;font-weight:900;font-size:16px;user-select:none;touch-action:none;display:none;z-index:5}
+#rem{left:20px;background:rgba(224,49,49,.82)}
+#gas{right:20px;background:rgba(47,191,74,.82)}
 .btn:active{transform:scale(.93)}
-.layar{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;z-index:10}
+.layar{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;z-index:10}
 #loading{background:radial-gradient(circle at 50% 38%,#3a2400,#000 68%)}
-.logoY{font-size:92px;font-weight:900;line-height:.9;background:linear-gradient(180deg,#fff2a8,#ffc400 45%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,140,0,.85))}
-.judul{font-size:34px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#fff7cc,#ffc400 55%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{letter-spacing:5px;font-size:12px;font-weight:800;color:#ffb020;margin-top:8px}
-#barBox{width:min(320px,78vw);height:14px;background:#ffffff22;border:2px solid #ffb020;border-radius:99px;overflow:hidden;margin-top:34px}
+.logoY{font-size:84px;font-weight:900;line-height:.9;background:linear-gradient(180deg,#fff2a8,#ffc400 45%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,140,0,.85))}
+.judul{font-size:32px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#fff7cc,#ffc400 55%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{letter-spacing:4px;font-size:11px;font-weight:800;color:#ffb020;margin-top:8px}
+#barBox{width:min(320px,78vw);height:14px;background:rgba(255,255,255,.13);border:2px solid #ffb020;border-radius:99px;overflow:hidden;margin-top:30px}
 #bar{height:100%;width:0;background:linear-gradient(90deg,#ff7a00,#ffd34d)}
 #persen{margin-top:10px;font-weight:900;color:#ffd34d}
-#menu{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72));display:none}
-.tombol{margin-top:26px;padding:16px 46px;border:none;border-radius:16px;background:linear-gradient(180deg,#ffd34d,#ff9500);color:#111;font-weight:900;font-size:19px;box-shadow:0 0 28px rgba(255,160,0,.65)}
-#miring{background:#000;display:none;z-index:20}
-.putar{font-size:64px;animation:putar 1.4s ease-in-out infinite}
-@keyframes putar{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+#garasi{background:linear-gradient(180deg,#1b2a4a 0%,#0d1526 70%,#070b14 100%);display:none;justify-content:flex-start;padding-top:26px}
+#koinTotal{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.45);border:2px solid #ffd43b;color:#ffd43b;font-weight:900;padding:8px 16px;border-radius:99px}
+#namaMobil{font-size:30px;font-weight:900;margin-top:8px}
+#infoMobil{color:#cbd5e1;font-size:14px;margin-top:6px;line-height:1.6;min-height:44px}
+#panah{display:flex;align-items:center;gap:14px;margin-top:6px}
+.panahBtn{width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-size:24px;font-weight:900}
+#kotakMobil{width:min(340px,62vw);height:170px;display:flex;align-items:center;justify-content:center}
+#titik{margin-top:4px;letter-spacing:6px;color:#ffb020;font-size:13px}
+.tombol{margin-top:18px;padding:15px 44px;border:none;border-radius:16px;background:linear-gradient(180deg,#ffd34d,#ff9500);color:#111;font-weight:900;font-size:18px;box-shadow:0 0 28px rgba(255,160,0,.55)}
+.tombol:disabled{background:#475569;color:#cbd5e1;box-shadow:none}
 #over{background:rgba(0,0,0,.68);display:none}
 </style>
 </head>
@@ -49,67 +54,181 @@ canvas{display:block;width:100vw;height:100vh}
 <div id="persen">0%</div>
 </div>
 
-<div class="layar" id="menu">
-<div class="judul" style="font-size:42px">YORR HILL<br>RACING</div>
-<div class="sub">GAS SAMPE JAUH, JANGAN SAMPE KEHABISAN BENSIN</div>
-<button class="tombol" id="main">MAIN</button>
+<div class="layar" id="garasi">
+<div id="koinTotal">KOIN 0</div>
+<div class="judul">GARASI YORR</div>
+<div id="namaMobil">Jeep Merah</div>
+<div id="panah">
+<button class="panahBtn" id="kiri">&lt;</button>
+<div id="kotakMobil"><canvas id="preview" width="340" height="170"></canvas></div>
+<button class="panahBtn" id="kanan">&gt;</button>
 </div>
-
-<div class="layar" id="miring">
-<div class="putar">📱</div>
-<h2 style="margin-top:18px">Miringin HP-nya cok</h2>
-<p style="color:#ccc;margin-top:8px">Game ini mainnya landscape</p>
+<div id="titik"></div>
+<div id="infoMobil"></div>
+<button class="tombol" id="pilih">MAIN</button>
 </div>
 
 <div class="layar" id="over">
 <h1>GAME OVER</h1>
 <p id="hasil" style="margin-top:10px;line-height:1.8"></p>
-<button class="tombol" onclick="location.reload()">MAIN LAGI</button>
+<button class="tombol" onclick="location.reload()">KE GARASI</button>
 </div>
 
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-let W,H,DPR;
+let W,H;
 function rs(){
-DPR=Math.min(devicePixelRatio||1,2.5);
+const dpr=Math.min(devicePixelRatio||1,2.5);
 W=innerWidth;H=innerHeight;
-cv.width=W*DPR;cv.height=H*DPR;
-ctx.setTransform(DPR,0,0,DPR,0,0);
-document.getElementById('miring').style.display=(H>W)?'flex':'none';
+cv.width=W*dpr;cv.height=H*dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 rs();addEventListener('resize',rs);
 
+const MOBIL=[
+{nama:'Jeep Merah',harga:0,warna:'#e03131',warna2:'#9e1616',roda:18,mesin:0.16,berat:1,jenis:'jeep'},
+{nama:'Pickup Biru',harga:50,warna:'#1971c2',warna2:'#0b4a82',roda:18,mesin:0.19,berat:1,jenis:'pickup'},
+{nama:'Sport Kuning',harga:150,warna:'#fab005',warna2:'#e67700',roda:16,mesin:0.24,berat:0.85,jenis:'sport'},
+{nama:'Monster Ijo',harga:400,warna:'#2f9e44',warna2:'#17602a',roda:27,mesin:0.22,berat:1.25,jenis:'monster'},
+{nama:'Tank Emas',harga:1000,warna:'#d9a404',warna2:'#8a6500',roda:22,mesin:0.27,berat:1.5,jenis:'tank'}
+];
+let totalKoin=parseInt(localStorage.getItem('yorrKoin')||'0');
+let punya=JSON.parse(localStorage.getItem('yorrPunya')||'[true,false,false,false,false]');
+let idx=parseInt(localStorage.getItem('yorrMobil')||'0');
+let lihat=idx;
+
+function simpan(){
+localStorage.setItem('yorrKoin',totalKoin);
+localStorage.setItem('yorrPunya',JSON.stringify(punya));
+localStorage.setItem('yorrMobil',idx);
+}
+
 let persen=0;
 const loadInt=setInterval(function(){
-persen+=Math.random()*14+6;
+persen+=Math.random()*16+8;
 if(persen>=100){persen=100;clearInterval(loadInt);
 setTimeout(function(){
 document.getElementById('loading').style.display='none';
-document.getElementById('menu').style.display='flex';
-},350);}
+document.getElementById('garasi').style.display='flex';
+gambarGarasi();
+},300);}
 document.getElementById('bar').style.width=persen+'%';
 document.getElementById('persen').textContent=Math.floor(persen)+'%';
-},180);
+},160);
+
+function gambarMobilDi(g,x,y,s,m,rodaPutar,goyang){
+g.save();g.translate(x,y);g.scale(s,s);
+const r=m.roda;
+g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,r+4,58,8,0,0,7);g.fill();
+[-32,34].forEach(function(wx){
+g.strokeStyle='#343a40';g.lineWidth=6;
+g.beginPath();g.moveTo(wx*0.55,-16);g.lineTo(wx,0);g.stroke();
+});
+let bodi=g.createLinearGradient(0,-34,0,4);
+bodi.addColorStop(0,m.warna);bodi.addColorStop(1,m.warna2);
+g.fillStyle=bodi;
+if(m.jenis==='sport'){
+g.beginPath();g.moveTo(-52,-8);g.lineTo(-30,-22);g.lineTo(8,-26);g.lineTo(38,-16);g.lineTo(54,-8);g.lineTo(54,2);g.lineTo(-52,2);g.closePath();g.fill();
+}else if(m.jenis==='tank'){
+g.beginPath();g.roundRect(-54,-26,108,30,8);g.fill();
+g.beginPath();g.roundRect(-24,-46,52,24,8);g.fill();
+g.fillStyle='#5c4300';g.fillRect(24,-40,42,9);
+}else{
+g.beginPath();g.roundRect(-50,-26,100,30,10);g.fill();
+}
+if(m.jenis==='jeep'||m.jenis==='monster'){
+g.fillStyle=m.warna2;g.beginPath();g.roundRect(-22,-52,48,30,9);g.fill();
+}
+if(m.jenis==='pickup'){
+g.fillStyle=m.warna2;g.beginPath();g.roundRect(-2,-50,42,28,8);g.fill();
+g.fillStyle='rgba(0,0,0,.35)';g.fillRect(-48,-34,40,12);
+}
+const kx=m.jenis==='pickup'?8:-8;
+if(m.jenis!=='tank'){
+let kaca=g.createLinearGradient(0,-50,0,-24);
+kaca.addColorStop(0,'#e6f7ff');kaca.addColorStop(1,'#7cc7ee');
+g.fillStyle=kaca;
+if(m.jenis==='sport'){g.beginPath();g.moveTo(-18,-24);g.lineTo(2,-25);g.lineTo(22,-17);g.lineTo(-6,-16);g.closePath();g.fill();}
+else{g.fillRect(kx-14,-47,18,20);g.fillRect(kx+8,-47,14,20);}
+const bob=goyang||0;
+g.fillStyle='#2b6cb0';g.beginPath();g.roundRect(kx-6,-32+bob,15,17,5);g.fill();
+g.fillStyle='#ffd8a8';g.beginPath();g.arc(kx+2,-38+bob,8.5,0,7);g.fill();
+g.fillStyle='#222';g.beginPath();g.arc(kx+2,-43+bob,8.5,Math.PI,0);g.fill();
+g.strokeStyle='#ffd8a8';g.lineWidth=5;g.lineCap='round';
+g.beginPath();g.moveTo(kx+6,-28+bob);g.lineTo(kx+17,-24+bob);g.stroke();
+g.strokeStyle='#222';g.lineWidth=3;
+g.beginPath();g.arc(kx+20,-24+bob,7,0,7);g.stroke();
+}
+g.fillStyle='#ffd43b';g.beginPath();g.arc(48,-14,5,0,7);g.fill();
+g.fillStyle='#fff';g.font='900 12px Arial';g.textAlign='center';
+g.fillText('YORR',m.jenis==='pickup'?-26:-30,-10);
+[-32,34].forEach(function(wx){
+g.save();g.translate(wx,0);g.rotate(rodaPutar||0);
+let gr=g.createRadialGradient(-4,-4,2,0,0,r);
+gr.addColorStop(0,'#555');gr.addColorStop(1,'#0d0d0d');
+g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,7);g.fill();
+g.strokeStyle='#222';g.lineWidth=4;
+for(let i=0;i<8;i++){let a=i*Math.PI/4;g.beginPath();g.moveTo(Math.cos(a)*(r-4),Math.sin(a)*(r-4));g.lineTo(Math.cos(a)*r,Math.sin(a)*r);g.stroke();}
+g.fillStyle='#e9ecef';g.beginPath();g.arc(0,0,r*0.48,0,7);g.fill();
+g.strokeStyle='#868e96';g.lineWidth=3;
+g.beginPath();g.moveTo(-r*0.8,0);g.lineTo(r*0.8,0);g.moveTo(0,-r*0.8);g.lineTo(0,r*0.8);g.stroke();
+g.restore();
+});
+g.restore();
+}
+
+function gambarGarasi(){
+const m=MOBIL[lihat];
+document.getElementById('koinTotal').textContent='KOIN '+totalKoin;
+document.getElementById('namaMobil').textContent=m.nama;
+document.getElementById('titik').textContent=MOBIL.map(function(_,i){return i===lihat?'●':'○'}).join('');
+const bintang='★'.repeat(Math.round(m.mesin*22));
+document.getElementById('infoMobil').innerHTML=
+'Mesin '+bintang+'<br>'+
+(punya[lihat]?'Sudah punya':'Harga '+m.harga+' koin'+(totalKoin<m.harga?' (kurang '+(m.harga-totalKoin)+')':''));
+const tombol=document.getElementById('pilih');
+if(punya[lihat]){tombol.textContent='MAIN PAKE INI';tombol.disabled=false;}
+else if(totalKoin>=m.harga){tombol.textContent='BELI '+m.harga+' KOIN';tombol.disabled=false;}
+else{tombol.textContent='KOIN BELUM CUKUP';tombol.disabled=true;}
+const pv=document.getElementById('preview'),pg=pv.getContext('2d');
+pg.clearRect(0,0,340,170);
+pg.fillStyle='rgba(255,255,255,.07)';pg.beginPath();pg.ellipse(170,132,130,20,0,0,7);pg.fill();
+gambarMobilDi(pg,170,108,1.45,m,0,Math.sin(Date.now()/300)*1.5);
+}
+setInterval(function(){
+if(document.getElementById('garasi').style.display==='flex')gambarGarasi();
+},120);
+document.getElementById('kiri').onclick=function(){lihat=(lihat+MOBIL.length-1)%MOBIL.length;gambarGarasi();};
+document.getElementById('kanan').onclick=function(){lihat=(lihat+1)%MOBIL.length;gambarGarasi();};
 
 let mulai=false;
-document.getElementById('main').onclick=function(){
-mulai=true;
-document.getElementById('menu').style.display='none';
+document.getElementById('pilih').onclick=function(){
+if(!punya[lihat]){
+if(totalKoin<MOBIL[lihat].harga)return;
+totalKoin-=MOBIL[lihat].harga;punya[lihat]=true;
+}
+idx=lihat;simpan();mulai=true;
+document.getElementById('garasi').style.display='none';
 document.getElementById('ui').style.display='flex';
 document.getElementById('gas').style.display='block';
 document.getElementById('rem').style.display='block';
+resetMobil();
 };
 
 function tanah(x){
 const curam=Math.min(1,Math.max(0,x)/9000);
 return Math.sin(x*0.004)*70+Math.sin(x*0.011+2)*34*curam+Math.sin(x*0.0016)*110;
 }
-let mobil={x:120,y:0,vx:0,vy:0,sudut:0,putar:0,diTanah:true};
-mobil.y=tanah(mobil.x)-22;
+let mobil={x:140,y:0,vx:0,vy:0,sudut:0,putar:0,diTanah:true,pegas:0,pegasV:0};
+function resetMobil(){
+mobil.x=140;mobil.vx=0;mobil.vy=0;mobil.sudut=0;mobil.putar=0;
+mobil.y=tanah(mobil.x)-MOBIL[idx].roda-4;
+}
+resetMobil();
 let gas=false,rem=false,bensin=100,koin=0,selesai=false,roda=0;
-let koinList=[],bensinList=[];
-for(let x=700;x<200000;x+=420+Math.random()*500)koinList.push({x:x,y:tanah(x)-55,ambil:false});
-for(let x=2600;x<200000;x+=3200)bensinList.push({x:x,y:tanah(x)-45,ambil:false});
+let koinList=[],bensinList=[],partikel=[];
+for(let x=700;x<200000;x+=380+Math.random()*420)koinList.push({x:x,y:tanah(x)-58,ambil:false});
+for(let x=2800;x<200000;x+=3400)bensinList.push({x:x,y:tanah(x)-48,ambil:false});
 
 function tahan(id,set){
 const el=document.getElementById(id);
@@ -125,35 +244,47 @@ addEventListener('keyup',function(e){if(e.key==='ArrowRight')gas=false;if(e.key=
 
 function akhir(alasan){
 if(selesai)return;selesai=true;
-document.getElementById('hasil').innerHTML=alasan+'<br>Jarak: <b>'+Math.floor(mobil.x/50)+' m</b><br>Koin: <b>'+koin+'</b>';
+totalKoin+=koin;simpan();
+document.getElementById('hasil').innerHTML=alasan+'<br>Jarak: <b>'+Math.floor(mobil.x/50)+' m</b><br>Koin dapet: <b>'+koin+'</b><br>Total koin: <b>'+totalKoin+'</b>';
 document.getElementById('over').style.display='flex';
 }
 
 function update(){
-if(!mulai||selesai||H>W)return;
-bensin-=0.035+(gas?0.025:0);
+if(!mulai||selesai)return;
+const m=MOBIL[idx];
+bensin-=0.032+(gas?0.024:0);
 if(bensin<=0){bensin=0;if(Math.abs(mobil.vx)<0.4)akhir('Bensinnya abis');}
-const yTanah=tanah(mobil.x)-22;
-const miring=Math.atan2(tanah(mobil.x+24)-tanah(mobil.x-24),48);
+const yTanah=tanah(mobil.x)-m.roda-4;
+const miring=Math.atan2(tanah(mobil.x+30)-tanah(mobil.x-30),60);
 if(mobil.y>=yTanah-2){
+if(!mobil.diTanah)mobil.pegasV=Math.min(6,mobil.vy*0.7);
 mobil.diTanah=true;mobil.y=yTanah;mobil.vy=0;
-mobil.sudut+=(miring-mobil.sudut)*0.25;mobil.putar=0;
-if(gas&&bensin>0)mobil.vx+=0.16;
+mobil.sudut+=(miring-mobil.sudut)*0.22;mobil.putar*=0.6;
+if(gas&&bensin>0)mobil.vx+=m.mesin/m.berat;
 if(rem)mobil.vx-=0.13;
-mobil.vx-=Math.sin(miring)*0.09;
+mobil.vx-=Math.sin(miring)*0.085*m.berat;
 mobil.vx*=0.992;
+if(gas&&Math.abs(mobil.vx)>1&&Math.random()<0.6){
+partikel.push({x:mobil.x-38,y:mobil.y+m.roda,vx:-mobil.vx*0.3-Math.random()*2,vy:-Math.random()*2.4,hidup:1,warna:'rgba(160,120,70,'});
+}
 }else{
 mobil.diTanah=false;mobil.vy+=0.38;
-if(gas)mobil.putar-=0.006;
-if(rem)mobil.putar+=0.006;
+if(gas)mobil.putar-=0.0055;
+if(rem)mobil.putar+=0.0055;
 mobil.sudut+=mobil.putar;
 }
-mobil.x+=mobil.vx;mobil.y+=mobil.vy;roda+=mobil.vx*0.06;
-if(mobil.x<60){mobil.x=60;mobil.vx=0}
+if(gas&&bensin>0&&Math.random()<0.7){
+partikel.push({x:mobil.x-52*Math.cos(mobil.sudut),y:mobil.y-14-52*Math.sin(mobil.sudut),vx:-2-Math.random()*2,vy:-0.6-Math.random(),hidup:1,warna:'rgba(90,90,90,'});
+}
+mobil.pegasV+=(-mobil.pegas*0.28-mobil.pegasV*0.16)+(mobil.diTanah?Math.sin(Date.now()/90)*Math.min(1.4,Math.abs(mobil.vx)*0.16):0);
+mobil.pegas+=mobil.pegasV;
+mobil.x+=mobil.vx;mobil.y+=mobil.vy;roda+=mobil.vx/Math.max(12,m.roda);
+if(mobil.x<70){mobil.x=70;mobil.vx=0}
 let putaran=((mobil.sudut%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
-if(mobil.diTanah&&putaran>2.2&&putaran<4.1)akhir('Kepala drivernya kena tanah');
-koinList.forEach(function(k){if(!k.ambil&&Math.abs(k.x-mobil.x)<48&&Math.abs(k.y-mobil.y)<55){k.ambil=true;koin++;}});
-bensinList.forEach(function(b){if(!b.ambil&&Math.abs(b.x-mobil.x)<52&&Math.abs(b.y-mobil.y)<60){b.ambil=true;bensin=100;}});
+if(mobil.diTanah&&putaran>2.2&&putaran<4.1)akhir('Mobilnya kebalik');
+koinList.forEach(function(k){if(!k.ambil&&Math.abs(k.x-mobil.x)<50&&Math.abs(k.y-mobil.y)<58){k.ambil=true;koin++;}});
+bensinList.forEach(function(b){if(!b.ambil&&Math.abs(b.x-mobil.x)<54&&Math.abs(b.y-mobil.y)<62){b.ambil=true;bensin=100;}});
+partikel=partikel.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy-=0.02;p.hidup-=0.03;return p.hidup>0;});
 document.getElementById('fuel').style.width=bensin+'%';
 document.getElementById('jarak').textContent=Math.floor(mobil.x/50)+' m';
 document.getElementById('koin').textContent='KOIN '+koin;
@@ -171,58 +302,40 @@ ctx.lineTo(W,H);ctx.closePath();ctx.fill();
 function pohon(x,y,s){
 ctx.fillStyle='#6b4423';ctx.fillRect(x-3*s,y-26*s,6*s,26*s);
 ctx.fillStyle='#1e7d46';
-ctx.beginPath();ctx.moveTo(x,y-78*s);ctx.lineTo(x-24*s,y-24*s);ctx.lineTo(x+24*s,y-24*s);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.moveTo(x,y-80*s);ctx.lineTo(x-25*s,y-24*s);ctx.lineTo(x+25*s,y-24*s);ctx.closePath();ctx.fill();
 ctx.fillStyle='#27a35c';
-ctx.beginPath();ctx.moveTo(x,y-92*s);ctx.lineTo(x-18*s,y-42*s);ctx.lineTo(x+18*s,y-42*s);ctx.closePath();ctx.fill();
-}
-function gambarRoda(x,y){
-ctx.save();ctx.translate(x,y);ctx.rotate(roda);
-let g=ctx.createRadialGradient(-4,-4,2,0,0,18);
-g.addColorStop(0,'#555');g.addColorStop(1,'#111');
-ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.fill();
-ctx.fillStyle='#e9ecef';ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();
-ctx.strokeStyle='#868e96';ctx.lineWidth=3;
-ctx.beginPath();ctx.moveTo(-15,0);ctx.lineTo(15,0);ctx.moveTo(0,-15);ctx.lineTo(0,15);ctx.stroke();
-ctx.restore();
+ctx.beginPath();ctx.moveTo(x,y-94*s);ctx.lineTo(x-18*s,y-42*s);ctx.lineTo(x+18*s,y-42*s);ctx.closePath();ctx.fill();
 }
 
 function gambar(){
-const camX=mobil.x-W*0.35,camY=mobil.y-H*0.58;
+const camX=mobil.x-W*0.36,camY=mobil.y-H*0.56;
 let langit=ctx.createLinearGradient(0,0,0,H);
 langit.addColorStop(0,'#2f9df4');langit.addColorStop(.55,'#8fd8ff');langit.addColorStop(1,'#e8f9ff');
 ctx.fillStyle=langit;ctx.fillRect(0,0,W,H);
-let matahari=ctx.createRadialGradient(W-90,76,8,W-90,76,90);
+let matahari=ctx.createRadialGradient(W-90,76,8,W-90,76,95);
 matahari.addColorStop(0,'rgba(255,244,180,1)');matahari.addColorStop(.35,'rgba(255,220,90,.85)');matahari.addColorStop(1,'rgba(255,220,90,0)');
-ctx.fillStyle=matahari;ctx.fillRect(W-190,0,190,180);
+ctx.fillStyle=matahari;ctx.fillRect(W-195,0,195,185);
 ctx.fillStyle='rgba(255,255,255,.92)';
 for(let i=0;i<7;i++){
 let x=((i*330-camX*0.22)%(W+300)+W+300)%(W+300)-150;
-let y=52+(i%3)*34;
+let y=50+(i%3)*34;
 ctx.beginPath();
 ctx.ellipse(x,y,58,20,0,0,7);ctx.ellipse(x+36,y+5,42,16,0,0,7);ctx.ellipse(x-38,y+6,40,15,0,0,7);
 ctx.fill();
 }
-gunung(camX,0.18,'#7fb6d9',190,H*0.82);
-gunung(camX,0.38,'#4d9e6b',130,H*0.92);
-
+gunung(camX,0.18,'#7fb6d9',Math.min(200,H*0.42),H*0.84);
+gunung(camX,0.38,'#4d9e6b',Math.min(135,H*0.3),H*0.94);
 for(let i=0;i<14;i++){
 let wx=Math.floor((camX-200)/260)*260+i*260+((i*137)%90);
 let x=wx-camX,y=tanah(wx)-camY;
 if(x>-80&&x<W+80)pohon(x,y+4,0.8+((wx/260)%3)*0.18);
 }
-
 ctx.beginPath();ctx.moveTo(0,H);
 for(let sx=0;sx<=W;sx+=6)ctx.lineTo(sx,tanah(camX+sx)-camY);
 ctx.lineTo(W,H);ctx.closePath();
 let tanahG=ctx.createLinearGradient(0,H*0.35,0,H);
 tanahG.addColorStop(0,'#a9743a');tanahG.addColorStop(.35,'#7c4f24');tanahG.addColorStop(1,'#4a2d12');
 ctx.fillStyle=tanahG;ctx.fill();
-ctx.fillStyle='rgba(0,0,0,.18)';
-for(let i=0;i<26;i++){
-let wx=Math.floor((camX-100)/170)*170+i*170+((i*71)%80);
-let x=wx-camX,y=tanah(wx)-camY+34+((i*43)%70);
-ctx.beginPath();ctx.ellipse(x,y,16,6,0,0,7);ctx.fill();
-}
 ctx.beginPath();
 for(let sx=0;sx<=W;sx+=6){
 let y=tanah(camX+sx)-camY;
@@ -230,7 +343,6 @@ if(sx===0)ctx.moveTo(sx,y);else ctx.lineTo(sx,y);
 }
 ctx.strokeStyle='#2fbf5a';ctx.lineWidth=16;ctx.lineCap='round';ctx.stroke();
 ctx.strokeStyle='#7be495';ctx.lineWidth=5;ctx.stroke();
-
 koinList.forEach(function(k){
 let x=k.x-camX,y=k.y-camY+Math.sin(Date.now()/280+k.x)*4;
 if(k.ambil||x<-40||x>W+40)return;
@@ -247,26 +359,16 @@ ctx.fillStyle='#d92b2b';ctx.beginPath();ctx.roundRect(x-15,y-20,30,40,5);ctx.fil
 ctx.fillStyle='#8f1414';ctx.fillRect(x+4,y-27,12,9);
 ctx.fillStyle='#fff';ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText('FUEL',x,y+4);
 });
-
+partikel.forEach(function(p){
+ctx.fillStyle=p.warna+(p.hidup*0.55)+')';
+ctx.beginPath();ctx.arc(p.x-camX,p.y-camY,5+(1-p.hidup)*9,0,7);ctx.fill();
+});
 ctx.save();
-ctx.translate(mobil.x-camX,mobil.y-camY);
+ctx.translate(mobil.x-camX,mobil.y-camY+mobil.pegas);
 ctx.rotate(mobil.sudut);
-ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,24,48,8,0,0,7);ctx.fill();
-let bodi=ctx.createLinearGradient(0,-28,0,6);
-bodi.addColorStop(0,'#ff6b5e');bodi.addColorStop(.5,'#e03131');bodi.addColorStop(1,'#9e1616');
-ctx.fillStyle=bodi;ctx.beginPath();ctx.roundRect(-46,-26,92,30,10);ctx.fill();
-ctx.fillStyle='#c22525';ctx.beginPath();ctx.roundRect(-20,-48,46,27,10);ctx.fill();
-let kaca=ctx.createLinearGradient(0,-46,0,-24);
-kaca.addColorStop(0,'#e6f7ff');kaca.addColorStop(1,'#7cc7ee');
-ctx.fillStyle=kaca;ctx.fillRect(-14,-43,18,18);ctx.fillRect(8,-43,13,18);
-ctx.fillStyle='#ffd8a8';ctx.beginPath();ctx.arc(0,-34,8.5,0,7);ctx.fill();
-ctx.fillStyle='#222';ctx.beginPath();ctx.arc(0,-39,8.5,Math.PI,0);ctx.fill();
-ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.arc(43,-15,5,0,7);ctx.fill();
-ctx.fillStyle='#fff';ctx.font='900 13px Arial';ctx.textAlign='center';ctx.fillText('YORR',-22,-8);
-gambarRoda(-30,5);gambarRoda(32,5);
+gambarMobilDi(ctx,0,0,1,MOBIL[idx],roda,Math.sin(Date.now()/110)*Math.min(2.4,Math.abs(mobil.vx)*0.35)+mobil.pegas*0.35);
 ctx.restore();
 }
-
 function loop(){update();gambar();requestAnimationFrame(loop)}
 loop();
 </script>
