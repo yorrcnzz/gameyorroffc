@@ -3,20 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Hill Climb Yorr</title>
+<title>Yorr Hill Racing</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#87ceeb;overflow:hidden}
+body{background:#000;overflow:hidden}
 canvas{display:block;width:100vw;height:100vh}
-#ui{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;color:#fff;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.5);font-size:15px;pointer-events:none}
-#fuelBox{width:130px;height:14px;background:rgba(0,0,0,.4);border:2px solid #fff;border-radius:99px;overflow:hidden;margin-top:4px}
+#ui{position:fixed;top:10px;left:14px;right:14px;display:none;justify-content:space-between;color:#fff;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.6);font-size:15px;pointer-events:none;z-index:5}
+#fuelBox{width:140px;height:14px;background:rgba(0,0,0,.45);border:2px solid #fff;border-radius:99px;overflow:hidden;margin-top:4px}
 #fuel{height:100%;width:100%;background:linear-gradient(90deg,#ff2e2e,#ffb020,#37e05a)}
-.btn{position:fixed;bottom:22px;width:104px;height:104px;border-radius:50%;border:4px solid rgba(255,255,255,.6);color:#fff;font-weight:900;font-size:17px;user-select:none;touch-action:none}
-#rem{left:20px;background:rgba(224,49,49,.8)}
-#gas{right:20px;background:rgba(47,191,74,.8)}
+.btn{position:fixed;bottom:20px;width:96px;height:96px;border-radius:50%;border:4px solid rgba(255,255,255,.65);color:#fff;font-weight:900;font-size:16px;user-select:none;touch-action:none;display:none;z-index:5}
+#rem{left:22px;background:rgba(224,49,49,.82)}
+#gas{right:22px;background:rgba(47,191,74,.82)}
 .btn:active{transform:scale(.93)}
-#over{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
-#over button{margin-top:16px;padding:14px 28px;border:none;border-radius:12px;background:#ffb020;font-weight:900;font-size:16px}
+.layar{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;z-index:10}
+#loading{background:radial-gradient(circle at 50% 38%,#3a2400,#000 68%)}
+.logoY{font-size:92px;font-weight:900;line-height:.9;background:linear-gradient(180deg,#fff2a8,#ffc400 45%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,140,0,.85))}
+.judul{font-size:34px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#fff7cc,#ffc400 55%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{letter-spacing:5px;font-size:12px;font-weight:800;color:#ffb020;margin-top:8px}
+#barBox{width:min(320px,78vw);height:14px;background:#ffffff22;border:2px solid #ffb020;border-radius:99px;overflow:hidden;margin-top:34px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#ff7a00,#ffd34d)}
+#persen{margin-top:10px;font-weight:900;color:#ffd34d}
+#menu{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72));display:none}
+.tombol{margin-top:26px;padding:16px 46px;border:none;border-radius:16px;background:linear-gradient(180deg,#ffd34d,#ff9500);color:#111;font-weight:900;font-size:19px;box-shadow:0 0 28px rgba(255,160,0,.65)}
+#miring{background:#000;display:none;z-index:20}
+.putar{font-size:64px;animation:putar 1.4s ease-in-out infinite}
+@keyframes putar{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+#over{background:rgba(0,0,0,.68);display:none}
 </style>
 </head>
 <body>
@@ -28,15 +40,68 @@ canvas{display:block;width:100vw;height:100vh}
 </div>
 <button class="btn" id="rem">REM</button>
 <button class="btn" id="gas">GAS</button>
-<div id="over"><div><h1>GAME OVER</h1><p id="hasil" style="margin-top:10px;line-height:1.7"></p><button onclick="location.reload()">MAIN LAGI</button></div></div>
+
+<div class="layar" id="loading">
+<div class="logoY">Y</div>
+<div class="judul">YORR HILL RACING</div>
+<div class="sub">PANEL - NOKOS - SEWA BOT</div>
+<div id="barBox"><div id="bar"></div></div>
+<div id="persen">0%</div>
+</div>
+
+<div class="layar" id="menu">
+<div class="judul" style="font-size:42px">YORR HILL<br>RACING</div>
+<div class="sub">GAS SAMPE JAUH, JANGAN SAMPE KEHABISAN BENSIN</div>
+<button class="tombol" id="main">MAIN</button>
+</div>
+
+<div class="layar" id="miring">
+<div class="putar">📱</div>
+<h2 style="margin-top:18px">Miringin HP-nya cok</h2>
+<p style="color:#ccc;margin-top:8px">Game ini mainnya landscape</p>
+</div>
+
+<div class="layar" id="over">
+<h1>GAME OVER</h1>
+<p id="hasil" style="margin-top:10px;line-height:1.8"></p>
+<button class="tombol" onclick="location.reload()">MAIN LAGI</button>
+</div>
+
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-let W,H;
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+let W,H,DPR;
+function rs(){
+DPR=Math.min(devicePixelRatio||1,2.5);
+W=innerWidth;H=innerHeight;
+cv.width=W*DPR;cv.height=H*DPR;
+ctx.setTransform(DPR,0,0,DPR,0,0);
+document.getElementById('miring').style.display=(H>W)?'flex':'none';
+}
 rs();addEventListener('resize',rs);
 
+let persen=0;
+const loadInt=setInterval(function(){
+persen+=Math.random()*14+6;
+if(persen>=100){persen=100;clearInterval(loadInt);
+setTimeout(function(){
+document.getElementById('loading').style.display='none';
+document.getElementById('menu').style.display='flex';
+},350);}
+document.getElementById('bar').style.width=persen+'%';
+document.getElementById('persen').textContent=Math.floor(persen)+'%';
+},180);
+
+let mulai=false;
+document.getElementById('main').onclick=function(){
+mulai=true;
+document.getElementById('menu').style.display='none';
+document.getElementById('ui').style.display='flex';
+document.getElementById('gas').style.display='block';
+document.getElementById('rem').style.display='block';
+};
+
 function tanah(x){
-const curam=Math.min(1,x/9000);
+const curam=Math.min(1,Math.max(0,x)/9000);
 return Math.sin(x*0.004)*70+Math.sin(x*0.011+2)*34*curam+Math.sin(x*0.0016)*110;
 }
 let mobil={x:120,y:0,vx:0,vy:0,sudut:0,putar:0,diTanah:true};
@@ -48,12 +113,10 @@ for(let x=2600;x<200000;x+=3200)bensinList.push({x:x,y:tanah(x)-45,ambil:false})
 
 function tahan(id,set){
 const el=document.getElementById(id);
-const on=function(e){e.preventDefault();set(true)};
-const off=function(e){e.preventDefault();set(false)};
-el.addEventListener('pointerdown',on);
-el.addEventListener('pointerup',off);
-el.addEventListener('pointerleave',off);
-el.addEventListener('pointercancel',off);
+el.addEventListener('pointerdown',function(e){e.preventDefault();set(true)});
+['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+el.addEventListener(ev,function(e){e.preventDefault();set(false)});
+});
 }
 tahan('gas',function(v){gas=v});
 tahan('rem',function(v){rem=v});
@@ -61,14 +124,13 @@ addEventListener('keydown',function(e){if(e.key==='ArrowRight')gas=true;if(e.key
 addEventListener('keyup',function(e){if(e.key==='ArrowRight')gas=false;if(e.key==='ArrowLeft')rem=false});
 
 function akhir(alasan){
-if(selesai)return;
-selesai=true;
+if(selesai)return;selesai=true;
 document.getElementById('hasil').innerHTML=alasan+'<br>Jarak: <b>'+Math.floor(mobil.x/50)+' m</b><br>Koin: <b>'+koin+'</b>';
 document.getElementById('over').style.display='flex';
 }
 
 function update(){
-if(selesai)return;
+if(!mulai||selesai||H>W)return;
 bensin-=0.035+(gas?0.025:0);
 if(bensin<=0){bensin=0;if(Math.abs(mobil.vx)<0.4)akhir('Bensinnya abis');}
 const yTanah=tanah(mobil.x)-22;
@@ -81,8 +143,7 @@ if(rem)mobil.vx-=0.13;
 mobil.vx-=Math.sin(miring)*0.09;
 mobil.vx*=0.992;
 }else{
-mobil.diTanah=false;
-mobil.vy+=0.38;
+mobil.diTanah=false;mobil.vy+=0.38;
 if(gas)mobil.putar-=0.006;
 if(rem)mobil.putar+=0.006;
 mobil.sudut+=mobil.putar;
@@ -91,73 +152,118 @@ mobil.x+=mobil.vx;mobil.y+=mobil.vy;roda+=mobil.vx*0.06;
 if(mobil.x<60){mobil.x=60;mobil.vx=0}
 let putaran=((mobil.sudut%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
 if(mobil.diTanah&&putaran>2.2&&putaran<4.1)akhir('Kepala drivernya kena tanah');
-koinList.forEach(function(k){
-if(!k.ambil&&Math.abs(k.x-mobil.x)<48&&Math.abs(k.y-mobil.y)<55){k.ambil=true;koin++;}
-});
-bensinList.forEach(function(b){
-if(!b.ambil&&Math.abs(b.x-mobil.x)<52&&Math.abs(b.y-mobil.y)<60){b.ambil=true;bensin=100;}
-});
+koinList.forEach(function(k){if(!k.ambil&&Math.abs(k.x-mobil.x)<48&&Math.abs(k.y-mobil.y)<55){k.ambil=true;koin++;}});
+bensinList.forEach(function(b){if(!b.ambil&&Math.abs(b.x-mobil.x)<52&&Math.abs(b.y-mobil.y)<60){b.ambil=true;bensin=100;}});
 document.getElementById('fuel').style.width=bensin+'%';
 document.getElementById('jarak').textContent=Math.floor(mobil.x/50)+' m';
 document.getElementById('koin').textContent='KOIN '+koin;
 }
 
+function gunung(camX,skala,warna,tinggi,dasar){
+ctx.fillStyle=warna;ctx.beginPath();ctx.moveTo(0,H);
+for(let sx=0;sx<=W;sx+=10){
+let x=camX*skala+sx;
+let y=dasar-Math.abs(Math.sin(x*0.002))*tinggi-Math.abs(Math.sin(x*0.007+3))*tinggi*0.35;
+ctx.lineTo(sx,y);
+}
+ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+}
+function pohon(x,y,s){
+ctx.fillStyle='#6b4423';ctx.fillRect(x-3*s,y-26*s,6*s,26*s);
+ctx.fillStyle='#1e7d46';
+ctx.beginPath();ctx.moveTo(x,y-78*s);ctx.lineTo(x-24*s,y-24*s);ctx.lineTo(x+24*s,y-24*s);ctx.closePath();ctx.fill();
+ctx.fillStyle='#27a35c';
+ctx.beginPath();ctx.moveTo(x,y-92*s);ctx.lineTo(x-18*s,y-42*s);ctx.lineTo(x+18*s,y-42*s);ctx.closePath();ctx.fill();
+}
 function gambarRoda(x,y){
 ctx.save();ctx.translate(x,y);ctx.rotate(roda);
-ctx.fillStyle='#222';ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.fill();
-ctx.fillStyle='#ccc';ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fill();
-ctx.strokeStyle='#555';ctx.lineWidth=3;
-ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(14,0);ctx.moveTo(0,-14);ctx.lineTo(0,14);ctx.stroke();
+let g=ctx.createRadialGradient(-4,-4,2,0,0,18);
+g.addColorStop(0,'#555');g.addColorStop(1,'#111');
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.fill();
+ctx.fillStyle='#e9ecef';ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();
+ctx.strokeStyle='#868e96';ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(-15,0);ctx.lineTo(15,0);ctx.moveTo(0,-15);ctx.lineTo(0,15);ctx.stroke();
 ctx.restore();
 }
 
 function gambar(){
-const camX=mobil.x-W*0.35,camY=mobil.y-H*0.55;
+const camX=mobil.x-W*0.35,camY=mobil.y-H*0.58;
 let langit=ctx.createLinearGradient(0,0,0,H);
-langit.addColorStop(0,'#5db9f5');langit.addColorStop(1,'#dff5ff');
+langit.addColorStop(0,'#2f9df4');langit.addColorStop(.55,'#8fd8ff');langit.addColorStop(1,'#e8f9ff');
 ctx.fillStyle=langit;ctx.fillRect(0,0,W,H);
-ctx.fillStyle='#fff3a6';ctx.beginPath();ctx.arc(W-80,80,38,0,7);ctx.fill();
-ctx.fillStyle='rgba(255,255,255,.85)';
-for(let i=0;i<6;i++){
-let x=((i*340-camX*0.25)%(W+260)+W+260)%(W+260)-130;
-ctx.beginPath();ctx.ellipse(x,70+i*22,58,20,0,0,7);ctx.fill();
-}
-ctx.beginPath();ctx.moveTo(0,H);
-for(let sx=0;sx<=W;sx+=8)ctx.lineTo(sx,tanah(camX+sx)-camY);
-ctx.lineTo(W,H);ctx.closePath();
-ctx.fillStyle='#8a5a2b';ctx.fill();
+let matahari=ctx.createRadialGradient(W-90,76,8,W-90,76,90);
+matahari.addColorStop(0,'rgba(255,244,180,1)');matahari.addColorStop(.35,'rgba(255,220,90,.85)');matahari.addColorStop(1,'rgba(255,220,90,0)');
+ctx.fillStyle=matahari;ctx.fillRect(W-190,0,190,180);
+ctx.fillStyle='rgba(255,255,255,.92)';
+for(let i=0;i<7;i++){
+let x=((i*330-camX*0.22)%(W+300)+W+300)%(W+300)-150;
+let y=52+(i%3)*34;
 ctx.beginPath();
-for(let sx=0;sx<=W;sx+=8){
+ctx.ellipse(x,y,58,20,0,0,7);ctx.ellipse(x+36,y+5,42,16,0,0,7);ctx.ellipse(x-38,y+6,40,15,0,0,7);
+ctx.fill();
+}
+gunung(camX,0.18,'#7fb6d9',190,H*0.82);
+gunung(camX,0.38,'#4d9e6b',130,H*0.92);
+
+for(let i=0;i<14;i++){
+let wx=Math.floor((camX-200)/260)*260+i*260+((i*137)%90);
+let x=wx-camX,y=tanah(wx)-camY;
+if(x>-80&&x<W+80)pohon(x,y+4,0.8+((wx/260)%3)*0.18);
+}
+
+ctx.beginPath();ctx.moveTo(0,H);
+for(let sx=0;sx<=W;sx+=6)ctx.lineTo(sx,tanah(camX+sx)-camY);
+ctx.lineTo(W,H);ctx.closePath();
+let tanahG=ctx.createLinearGradient(0,H*0.35,0,H);
+tanahG.addColorStop(0,'#a9743a');tanahG.addColorStop(.35,'#7c4f24');tanahG.addColorStop(1,'#4a2d12');
+ctx.fillStyle=tanahG;ctx.fill();
+ctx.fillStyle='rgba(0,0,0,.18)';
+for(let i=0;i<26;i++){
+let wx=Math.floor((camX-100)/170)*170+i*170+((i*71)%80);
+let x=wx-camX,y=tanah(wx)-camY+34+((i*43)%70);
+ctx.beginPath();ctx.ellipse(x,y,16,6,0,0,7);ctx.fill();
+}
+ctx.beginPath();
+for(let sx=0;sx<=W;sx+=6){
 let y=tanah(camX+sx)-camY;
 if(sx===0)ctx.moveTo(sx,y);else ctx.lineTo(sx,y);
 }
-ctx.strokeStyle='#37b24d';ctx.lineWidth=14;ctx.stroke();
+ctx.strokeStyle='#2fbf5a';ctx.lineWidth=16;ctx.lineCap='round';ctx.stroke();
+ctx.strokeStyle='#7be495';ctx.lineWidth=5;ctx.stroke();
 
 koinList.forEach(function(k){
-let x=k.x-camX,y=k.y-camY;
+let x=k.x-camX,y=k.y-camY+Math.sin(Date.now()/280+k.x)*4;
 if(k.ambil||x<-40||x>W+40)return;
-ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fill();
-ctx.strokeStyle='#e8a100';ctx.lineWidth=3;ctx.stroke();
-ctx.fillStyle='#e8a100';ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.fillText('$',x,y+5);
+let g=ctx.createRadialGradient(x-4,y-5,2,x,y,15);
+g.addColorStop(0,'#fff3a6');g.addColorStop(1,'#f5a300');
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();
+ctx.strokeStyle='#c47f00';ctx.lineWidth=3;ctx.stroke();
+ctx.fillStyle='#9a6200';ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillText('$',x,y+5);
 });
 bensinList.forEach(function(b){
 let x=b.x-camX,y=b.y-camY;
 if(b.ambil||x<-50||x>W+50)return;
-ctx.fillStyle='#e03131';ctx.fillRect(x-14,y-18,28,36);
+ctx.fillStyle='#d92b2b';ctx.beginPath();ctx.roundRect(x-15,y-20,30,40,5);ctx.fill();
+ctx.fillStyle='#8f1414';ctx.fillRect(x+4,y-27,12,9);
 ctx.fillStyle='#fff';ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText('FUEL',x,y+4);
 });
 
 ctx.save();
 ctx.translate(mobil.x-camX,mobil.y-camY);
 ctx.rotate(mobil.sudut);
-ctx.fillStyle='#e03131';
-ctx.beginPath();ctx.roundRect(-42,-24,84,26,8);ctx.fill();
-ctx.fillStyle='#c22525';
-ctx.beginPath();ctx.roundRect(-18,-44,42,24,8);ctx.fill();
-ctx.fillStyle='#bfe8ff';ctx.fillRect(-12,-40,16,16);ctx.fillRect(8,-40,12,16);
-ctx.fillStyle='#ffd8a8';ctx.beginPath();ctx.arc(2,-34,8,0,7);ctx.fill();
-ctx.fillStyle='#222';ctx.fillRect(-6,-44,16,6);
-gambarRoda(-28,4);gambarRoda(30,4);
+ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,24,48,8,0,0,7);ctx.fill();
+let bodi=ctx.createLinearGradient(0,-28,0,6);
+bodi.addColorStop(0,'#ff6b5e');bodi.addColorStop(.5,'#e03131');bodi.addColorStop(1,'#9e1616');
+ctx.fillStyle=bodi;ctx.beginPath();ctx.roundRect(-46,-26,92,30,10);ctx.fill();
+ctx.fillStyle='#c22525';ctx.beginPath();ctx.roundRect(-20,-48,46,27,10);ctx.fill();
+let kaca=ctx.createLinearGradient(0,-46,0,-24);
+kaca.addColorStop(0,'#e6f7ff');kaca.addColorStop(1,'#7cc7ee');
+ctx.fillStyle=kaca;ctx.fillRect(-14,-43,18,18);ctx.fillRect(8,-43,13,18);
+ctx.fillStyle='#ffd8a8';ctx.beginPath();ctx.arc(0,-34,8.5,0,7);ctx.fill();
+ctx.fillStyle='#222';ctx.beginPath();ctx.arc(0,-39,8.5,Math.PI,0);ctx.fill();
+ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.arc(43,-15,5,0,7);ctx.fill();
+ctx.fillStyle='#fff';ctx.font='900 13px Arial';ctx.textAlign='center';ctx.fillText('YORR',-22,-8);
+gambarRoda(-30,5);gambarRoda(32,5);
 ctx.restore();
 }
 
