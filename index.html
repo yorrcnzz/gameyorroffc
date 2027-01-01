@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Hill Climb Yorr</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#87ceeb;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+#ui{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;color:#fff;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.5);font-size:15px;pointer-events:none}
+#fuelBox{width:130px;height:14px;background:rgba(0,0,0,.4);border:2px solid #fff;border-radius:99px;overflow:hidden;margin-top:4px}
+#fuel{height:100%;width:100%;background:linear-gradient(90deg,#ff2e2e,#ffb020,#37e05a)}
+.btn{position:fixed;bottom:22px;width:104px;height:104px;border-radius:50%;border:4px solid rgba(255,255,255,.6);color:#fff;font-weight:900;font-size:17px;user-select:none;touch-action:none}
+#rem{left:20px;background:rgba(224,49,49,.8)}
+#gas{right:20px;background:rgba(47,191,74,.8)}
+.btn:active{transform:scale(.93)}
+#over{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#over button{margin-top:16px;padding:14px 28px;border:none;border-radius:12px;background:#ffb020;font-weight:900;font-size:16px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+<div>BENSIN<div id="fuelBox"><div id="fuel"></div></div></div>
+<div id="jarak">0 m</div>
+<div id="koin">KOIN 0</div>
+</div>
+<button class="btn" id="rem">REM</button>
+<button class="btn" id="gas">GAS</button>
+<div id="over"><div><h1>GAME OVER</h1><p id="hasil" style="margin-top:10px;line-height:1.7"></p><button onclick="location.reload()">MAIN LAGI</button></div></div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+rs();addEventListener('resize',rs);
+
+function tanah(x){
+const curam=Math.min(1,x/9000);
+return Math.sin(x*0.004)*70+Math.sin(x*0.011+2)*34*curam+Math.sin(x*0.0016)*110;
+}
+let mobil={x:120,y:0,vx:0,vy:0,sudut:0,putar:0,diTanah:true};
+mobil.y=tanah(mobil.x)-22;
+let gas=false,rem=false,bensin=100,koin=0,selesai=false,roda=0;
+let koinList=[],bensinList=[];
+for(let x=700;x<200000;x+=420+Math.random()*500)koinList.push({x:x,y:tanah(x)-55,ambil:false});
+for(let x=2600;x<200000;x+=3200)bensinList.push({x:x,y:tanah(x)-45,ambil:false});
+
+function tahan(id,set){
+const el=document.getElementById(id);
+const on=function(e){e.preventDefault();set(true)};
+const off=function(e){e.preventDefault();set(false)};
+el.addEventListener('pointerdown',on);
+el.addEventListener('pointerup',off);
+el.addEventListener('pointerleave',off);
+el.addEventListener('pointercancel',off);
+}
+tahan('gas',function(v){gas=v});
+tahan('rem',function(v){rem=v});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight')gas=true;if(e.key==='ArrowLeft')rem=true});
+addEventListener('keyup',function(e){if(e.key==='ArrowRight')gas=false;if(e.key==='ArrowLeft')rem=false});
+
+function akhir(alasan){
+if(selesai)return;
+selesai=true;
+document.getElementById('hasil').innerHTML=alasan+'<br>Jarak: <b>'+Math.floor(mobil.x/50)+' m</b><br>Koin: <b>'+koin+'</b>';
+document.getElementById('over').style.display='flex';
+}
+
+function update(){
+if(selesai)return;
+bensin-=0.035+(gas?0.025:0);
+if(bensin<=0){bensin=0;if(Math.abs(mobil.vx)<0.4)akhir('Bensinnya abis');}
+const yTanah=tanah(mobil.x)-22;
+const miring=Math.atan2(tanah(mobil.x+24)-tanah(mobil.x-24),48);
+if(mobil.y>=yTanah-2){
+mobil.diTanah=true;mobil.y=yTanah;mobil.vy=0;
+mobil.sudut+=(miring-mobil.sudut)*0.25;mobil.putar=0;
+if(gas&&bensin>0)mobil.vx+=0.16;
+if(rem)mobil.vx-=0.13;
+mobil.vx-=Math.sin(miring)*0.09;
+mobil.vx*=0.992;
+}else{
+mobil.diTanah=false;
+mobil.vy+=0.38;
+if(gas)mobil.putar-=0.006;
+if(rem)mobil.putar+=0.006;
+mobil.sudut+=mobil.putar;
+}
+mobil.x+=mobil.vx;mobil.y+=mobil.vy;roda+=mobil.vx*0.06;
+if(mobil.x<60){mobil.x=60;mobil.vx=0}
+let putaran=((mobil.sudut%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+if(mobil.diTanah&&putaran>2.2&&putaran<4.1)akhir('Kepala drivernya kena tanah');
+koinList.forEach(function(k){
+if(!k.ambil&&Math.abs(k.x-mobil.x)<48&&Math.abs(k.y-mobil.y)<55){k.ambil=true;koin++;}
+});
+bensinList.forEach(function(b){
+if(!b.ambil&&Math.abs(b.x-mobil.x)<52&&Math.abs(b.y-mobil.y)<60){b.ambil=true;bensin=100;}
+});
+document.getElementById('fuel').style.width=bensin+'%';
+document.getElementById('jarak').textContent=Math.floor(mobil.x/50)+' m';
+document.getElementById('koin').textContent='KOIN '+koin;
+}
+
+function gambarRoda(x,y){
+ctx.save();ctx.translate(x,y);ctx.rotate(roda);
+ctx.fillStyle='#222';ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.fill();
+ctx.fillStyle='#ccc';ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fill();
+ctx.strokeStyle='#555';ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(14,0);ctx.moveTo(0,-14);ctx.lineTo(0,14);ctx.stroke();
+ctx.restore();
+}
+
+function gambar(){
+const camX=mobil.x-W*0.35,camY=mobil.y-H*0.55;
+let langit=ctx.createLinearGradient(0,0,0,H);
+langit.addColorStop(0,'#5db9f5');langit.addColorStop(1,'#dff5ff');
+ctx.fillStyle=langit;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#fff3a6';ctx.beginPath();ctx.arc(W-80,80,38,0,7);ctx.fill();
+ctx.fillStyle='rgba(255,255,255,.85)';
+for(let i=0;i<6;i++){
+let x=((i*340-camX*0.25)%(W+260)+W+260)%(W+260)-130;
+ctx.beginPath();ctx.ellipse(x,70+i*22,58,20,0,0,7);ctx.fill();
+}
+ctx.beginPath();ctx.moveTo(0,H);
+for(let sx=0;sx<=W;sx+=8)ctx.lineTo(sx,tanah(camX+sx)-camY);
+ctx.lineTo(W,H);ctx.closePath();
+ctx.fillStyle='#8a5a2b';ctx.fill();
+ctx.beginPath();
+for(let sx=0;sx<=W;sx+=8){
+let y=tanah(camX+sx)-camY;
+if(sx===0)ctx.moveTo(sx,y);else ctx.lineTo(sx,y);
+}
+ctx.strokeStyle='#37b24d';ctx.lineWidth=14;ctx.stroke();
+
+koinList.forEach(function(k){
+let x=k.x-camX,y=k.y-camY;
+if(k.ambil||x<-40||x>W+40)return;
+ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fill();
+ctx.strokeStyle='#e8a100';ctx.lineWidth=3;ctx.stroke();
+ctx.fillStyle='#e8a100';ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.fillText('$',x,y+5);
+});
+bensinList.forEach(function(b){
+let x=b.x-camX,y=b.y-camY;
+if(b.ambil||x<-50||x>W+50)return;
+ctx.fillStyle='#e03131';ctx.fillRect(x-14,y-18,28,36);
+ctx.fillStyle='#fff';ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText('FUEL',x,y+4);
+});
+
+ctx.save();
+ctx.translate(mobil.x-camX,mobil.y-camY);
+ctx.rotate(mobil.sudut);
+ctx.fillStyle='#e03131';
+ctx.beginPath();ctx.roundRect(-42,-24,84,26,8);ctx.fill();
+ctx.fillStyle='#c22525';
+ctx.beginPath();ctx.roundRect(-18,-44,42,24,8);ctx.fill();
+ctx.fillStyle='#bfe8ff';ctx.fillRect(-12,-40,16,16);ctx.fillRect(8,-40,12,16);
+ctx.fillStyle='#ffd8a8';ctx.beginPath();ctx.arc(2,-34,8,0,7);ctx.fill();
+ctx.fillStyle='#222';ctx.fillRect(-6,-44,16,6);
+gambarRoda(-28,4);gambarRoda(30,4);
+ctx.restore();
+}
+
+function loop(){update();gambar();requestAnimationFrame(loop)}
+loop();
+</script>
+</body>
+</html>
